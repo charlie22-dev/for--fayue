@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For My Faye</title>
+    <link rel="icon" type="image/x-icon" href="dawdasd.jpg">
+    <style>
+
+
+
+body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Georgia', serif;
+            color: #b22222;
+            background-image: url(dd.gif);
+            background-size: cover;
+            background-position: center center; 
+            background-attachment: fixed; 
+            position: relative;
+            height: 100vh; 
+            overflow: hidden;
+        }
+
+       
+        .heart-container {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 4em;
+            color: #ff69b4;
+            cursor: pointer;
+            transition: transform 0.3s ease;
+            z-index: 10;
+        }
+
+        .heart-container:hover {
+            transform: scale(1.2);
+        }
+
+       
+        .image-container {
+            display: none;
+            flex-wrap: wrap;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            z-index: 1;
+        }
+
+       
+        .image-container img {
+            width: 250px; 
+            height: 250px; 
+            border-radius: 15px; 
+            margin: 15px;
+            box-shadow: 0 8px 15px rgba(0, 0, 0, 0.3), 0 0 20px rgba(255, 105, 180, 0.5); 
+            cursor: pointer;
+            opacity: 0; 
+            transform: scale(0); 
+            transition: opacity 1s ease, transform 1s ease, box-shadow 0.3s ease, transform 0.3s ease;
+        }
+
+        .image-container img.show {
+            opacity: 1;
+            transform: scale(1); 
+        }
+
+       
+        .image-container img:hover {
+            transform: scale(1.1);
+            box-shadow: 0 12px 20px rgba(0, 0, 0, 0.4), 0 0 30px rgba(255, 105, 180, 0.7); 
+        }
+
+    
+        .container {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%) scale(0);
+            width: 80%;
+            max-width: 600px;
+            background-color: #ffffff;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+            text-align: center;
+            max-height: 80vh;
+            z-index: 10;
+            opacity: 0;
+            overflow-y: auto;
+            transition: transform 0.5s ease, opacity 0.5s ease;
+        }
+
+        .container.open {
+            transform: translate(-50%, -50%) scale(1);
+            opacity: 1;
+        }
+
+        
+        h1 {
+            font-size: 2.5em;
+            color: #ff69b4;
+            margin-bottom: 20px;
+        }
+
+        p {
+            line-height: 1.8;
+            font-size: 1.1em;
+            color: #b22222;
+            margin-bottom: 40px;
+            white-space: pre-wrap; 
+            max-height: 60vh;   
+            overflow-y: scroll; 
+        }
+
+        .close-heart {
+            font-size: 2.5em;
+            color: #ff69b4;
+            cursor: pointer;
+            transition: transform 0.2s ease;
+            position: absolute;
+            top: 10px;
+            right: 10px;
+        }
+
+        .close-heart:active {
+            transform: scale(1.2);
+        }
+
+        .close-heart:hover {
+            color: #ff1493;
+        }
+
+    </style>
+</head>
+
+<body>
+
+            <audio id="backgroundMusic" src="DANIEL - 은방울 (Lily of the Valley).mp3" type="audio/mpeg"></audio>    
+            <div class="heart-container" id="heartIcon" onclick="showImages()">
+                ❤️
+            </div>
+
+   
+    <div class="container" id="letter">
+                <h1 id="letterTitle"> FOR MY CHARMING FAYE</h1>
+                <p id="letterContent">
+                    My Dearest Faye,<br><br>
+                    I just want to take a moment to say thank you—not just for giving me a chance, but for being such an incredible person in my life. From the moment I met you, you’ve been my inspiration, and honestly, I still can’t believe how lucky I am. I know this might seem unexpected, but I think deep down, you already know just how much I love you.
+                    <br><br> [Letter content continues...]
+                </p>
+        <div class="close-heart" id="closeHeart" onclick="closeLetter()">❤️</div>
+    </div>
+
+    
+    <div class="image-container" id="imageContainer">
+                <img src="camp.jpg" alt="Image 1" onclick="openLetter('Letter 1', ' hello faye just wanted to say something, i may not be the vbes')" />
+                <img src="6e762faf-10be-4553-aec6-7a7489d96c6e.jpg" alt="Image 2" onclick="openLetter('Letter 2', 'This is th content of Letter 2...')" />
+                <img src="first mirror.jpg" alt="Image 3" onclick="openLetter('Letter 3', 'This is the content of Letter 3...')" />
+                <img src="ice cream pg.jpg" alt="Image 4" onclick="openLetter('Letter 4', 'This is the content of Letter 4...')" />
+                <img src="endorser.jpg" alt="Image 5" onclick="openLetter('Letter 5', 'This is the content of Letter 5...')" />
+                <img src="buldak.jpg" alt="Image 6" onclick="openLetter('Letter 6', 'This is the content of Letter 6...')" />
+    </div>
+
+    <script>
+        function showImages() {
+            document.getElementById("heartIcon").style.display = "none";
+            const imageContainer = document.getElementById("imageContainer");
+            imageContainer.style.display = "flex"; 
+            const images = document.querySelectorAll('.image-container img');
+            images.forEach((img, index) => {
+                setTimeout(() => {
+                    img.classList.add('show');
+                }, index * 500); 
+            });
+        }
+
+        function openLetter(title, content) {
+           
+            document.getElementById("letterTitle").innerText = title;
+            document.getElementById("letterContent").innerHTML = content;
+            document.getElementById("letter").classList.add("open");
+            const music = document.getElementById("backgroundMusic");
+            music.play();
+        }
+
+        function closeLetter() {
+            
+            document.getElementById("letter").classList.remove("open");
+            const music = document.getElementById("backgroundMusic");
+            music.pause();
+        }
+    </script>
+</body>
+</html>
